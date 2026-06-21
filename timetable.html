@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISLAHUL ULOOM MADRASA 9-B</title>
+<link rel="icon" type="image/png" href="unnamed.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+  margin:0;
+  font-family:"Baloo 2", cursive;
+  background: linear-gradient(135deg,#fff7ed,#e0f2fe);
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  width:45px;
+  height:45px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  color:#333;
+  border-radius:50%;
+  text-decoration:none;
+  z-index:999;
+  transition:0.3s;
+}
+
+.back-btn:hover{
+  transform:scale(1.1);
+  background: rgba(255,255,255,0.4);
+}
+
+/* HEADER */
+.hero{
+  text-align:center;
+  padding:25px;
+  font-size:22px;
+  color:white;
+  background: linear-gradient(90deg,#ffb703,#fb8500);
+  border-bottom-left-radius:40px;
+  border-bottom-right-radius:40px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* TABLE BOX */
+.table-box{
+  width:90%;
+  max-width:600px;
+  margin:30px auto;
+  background: rgba(255,255,255,0.85);
+  border-radius:25px;
+  padding:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+  overflow:hidden;
+}
+
+/* TABLE */
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 10px;
+}
+
+/* HEADER */
+th{
+  background: linear-gradient(90deg,#a0c4ff,#bde0fe);
+  color:#222;
+  padding:12px;
+  border-radius:12px;
+  font-size:15px;
+}
+
+/* ROW */
+td{
+  background:white;
+  padding:14px;
+  text-align:center;
+  border-radius:12px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+/* HOVER */
+tr:hover td{
+  background:#fff6e5;
+  transform:scale(1.02);
+}
+
+/* ICON STYLE */
+td i, th i{
+  margin-right:8px;
+  color:#6c63ff;
+}
+
+/* DAY */
+.day{
+  font-weight:bold;
+  color:#1e3a8a;
+}
+
+/* SUBJECT */
+.subject{
+  color:#444;
+}
+
+/* MOBILE */
+@media(max-width:500px){
+  th, td{
+    font-size:13px;
+    padding:10px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<header class="hero">
+  <i class="fa-solid fa-book-open"></i>
+  Madrasa Kids Timetable
+</header>
+
+<div class="table-box">
+
+<table>
+
+  <tr>
+    <th><i class="fa-solid fa-calendar-days"></i> Day</th>
+    <th><i class="fa-solid fa-book"></i> Subject</th>
+  </tr>
+
+  <tr>
+    <td class="day">
+      <i class="fa-solid fa-sun"></i> Sunday
+    </td>
+    <td class="subject">
+      <i class="fa-solid fa-landmark"></i> Thareekh
+    </td>
+  </tr>
+
+  <tr>
+    <td class="day">
+      <i class="fa-solid fa-moon"></i> Monday
+    </td>
+    <td class="subject">
+      <i class="fa-solid fa-scale-balanced"></i> Fiqh
+    </td>
+  </tr>
+
+  <tr>
+    <td class="day">
+      <i class="fa-solid fa-cloud-sun"></i> Tuesday
+    </td>
+    <td class="subject">
+      <i class="fa-solid fa-book-quran"></i> Lisanul Quran
+    </td>
+  </tr>
+
+  <tr>
+    <td class="day">
+      <i class="fa-solid fa-cloud"></i> Wednesday
+    </td>
+    <td class="subject">
+      <i class="fa-solid fa-book"></i> Duroosul Ihsan
+    </td>
+  </tr>
+
+  <tr>
+    <td class="day">
+      <i class="fa-solid fa-star"></i> Thursday
+    </td>
+    <td class="subject">
+      <i class="fa-solid fa-chalkboard"></i> Duroosul Ihsan
+    </td>
+  </tr>
+
+</table>
+
+</div>
+
+</body>
+</html>

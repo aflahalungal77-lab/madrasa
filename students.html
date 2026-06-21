@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Students Results</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* BODY - SOFT KIDS PASTEL */
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ffe5ec,#e0f7ff,#fff7ed,#e8f5e9);
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:22px;
+  font-size:20px;
+  font-weight:bold;
+  color:white;
+  background: linear-gradient(90deg,#ff4d6d,#4cc9f0,#f9c74f);
+  border-bottom-left-radius:45px;
+  border-bottom-right-radius:45px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  letter-spacing:1px;
+}
+
+/* TOP BAR */
+.top-bar{
+  max-width:600px;
+  margin:20px auto;
+  padding:0 15px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* SEARCH BOX */
+.search-box{
+  flex:1;
+  min-width:200px;
+  display:flex;
+  align-items:center;
+  background: rgba(255,255,255,0.9);
+  padding:10px 14px;
+  border-radius:15px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.search-box i{
+  color:#ff4d6d;
+  margin-right:8px;
+}
+
+.search-box input{
+  border:none;
+  outline:none;
+  width:100%;
+  background:transparent;
+}
+
+/* FILTER BUTTONS */
+.filter-btn{
+  padding:10px 14px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+  background: rgba(255,255,255,0.9);
+  box-shadow:0 8px 15px rgba(0,0,0,0.1);
+}
+
+.filter-btn:hover{
+  transform:scale(1.08);
+}
+
+/* ACTIVE BUTTON */
+.filter-btn.active{
+  background: linear-gradient(90deg,#ff4d6d,#4cc9f0);
+  color:white;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:18px;
+  max-width:900px;
+  margin:20px auto;
+  padding:10px;
+}
+
+/* CARD */
+.card{
+  background: rgba(255,255,255,0.85);
+  border-radius:25px;
+  padding:18px;
+  box-shadow:0 12px 25px rgba(0,0,0,0.12);
+  transition:0.3s;
+  backdrop-filter: blur(10px);
+  border:2px solid rgba(255,255,255,0.5);
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.02);
+}
+
+/* BADGE */
+.badge{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:bold;
+  color:white;
+  margin-bottom:10px;
+}
+
+/* PASS FAIL NEW COLORS */
+.pass{background:linear-gradient(135deg,#38b000,#70e000);}
+.fail{background:linear-gradient(135deg,#ef233c,#d90429);}
+
+/* NAME */
+.card h3{
+  margin:5px 0;
+  color:#222;
+}
+
+/* DETAILS */
+.details{
+  font-size:14px;
+  color:#444;
+  line-height:1.6;
+}
+
+/* MOBILE */
+@media(max-width:500px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  top:18px;
+  left:18px;
+  width:48px;
+  height:48px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(12px);
+  color:#333;
+  border-radius:50%;
+  text-decoration:none;
+  z-index:999;
+  transition:0.3s;
+}
+.back-btn:hover{
+  transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+<a href="index.html" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<div class="header">
+  <i class="fa-solid fa-graduation-cap"></i>
+  Students Result List
+</div>
+
+<!-- SEARCH + FILTER -->
+<div class="top-bar">
+
+  <div class="search-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" placeholder="Search by name or roll...">
+  </div>
+
+  <button class="filter-btn active" onclick="filterAll()">All</button>
+  <button class="filter-btn" onclick="filterPass()">Pass</button>
+  <button class="filter-btn" onclick="filterFail()">Fail</button>
+
+</div>
+
+<!-- GRID -->
+<div class="grid" id="studentGrid"></div>
+
+<script>
+
+// DATA
+const students = [
+  { roll:"01", name:"Aflah", marks:80 },
+  { roll:"02", name:"Riya", marks:45 },
+  { roll:"03", name:"John", marks:10 },
+  { roll:"04", name:"Sara", marks:92 },
+  { roll:"05", name:"Hassan", marks:67 },
+  { roll:"06", name:"Amina", marks:74 },
+  { roll:"07", name:"Rahul", marks:38 },
+  { roll:"08", name:"Meera", marks:88 },
+  { roll:"09", name:"Fathima", marks:55 },
+  { roll:"10", name:"Vishal", marks:29 }
+];
+
+let currentFilter = "all";
+
+// RENDER FUNCTION
+function renderStudents(){
+  const grid = document.getElementById("studentGrid");
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  grid.innerHTML = "";
+
+  students.forEach(s => {
+
+    const isPass = s.marks >= 40;
+
+    // FILTER LOGIC
+    if(currentFilter === "pass" && !isPass) return;
+    if(currentFilter === "fail" && isPass) return;
+
+    // SEARCH LOGIC
+    if(!s.name.toLowerCase().includes(search) && !s.roll.includes(search)) return;
+
+    grid.innerHTML += `
+      <div class="card">
+        <div class="badge ${isPass ? 'pass' : 'fail'}">
+          ${isPass ? "PASS" : "FAIL"}
+        </div>
+
+        <h3>${s.name}</h3>
+
+        <div class="details">
+          Roll: ${s.roll}<br>
+          Marks: ${s.marks}<br>
+          Status: ${isPass ? "Passed" : "Failed"}
+        </div>
+      </div>
+    `;
+  });
+}
+
+// FILTER FUNCTIONS
+function filterAll(){
+  currentFilter = "all";
+  setActive(0);
+  renderStudents();
+}
+
+function filterPass(){
+  currentFilter = "pass";
+  setActive(1);
+  renderStudents();
+}
+
+function filterFail(){
+  currentFilter = "fail";
+  setActive(2);
+  renderStudents();
+}
+
+// ACTIVE BUTTON UI
+function setActive(index){
+  document.querySelectorAll(".filter-btn").forEach((btn,i)=>{
+    btn.classList.remove("active");
+    if(i === index) btn.classList.add("active");
+  });
+}
+
+// SEARCH EVENT
+document.getElementById("searchInput").addEventListener("input", renderStudents);
+
+// INIT
+renderStudents();
+
+</script>
+
+</body>
+</html>

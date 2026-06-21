@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISLAHUL ULOOM MADRASA 9-B</title>
+<link rel="icon" type="image/png" href="unnamed.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- confetti (optional fun) -->
+
+
+</head>
+<body>
+<a href="index.html" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i>
+</a>
+<header class="hero">
+  Teachers 
+</header>
+
+<!-- TEACHER GRID -->
+<div class="grid">
+    <div class="card" onclick="openTeacher('Salmanul Faris Wafy','Thareekh','+91 8129335195')">
+    <i class="fa-solid fa-user"></i>
+    <h3>Usthad Salmanul Faris Wafy</h3>
+    <p>Thareekh</p>
+  </div>
+  <div class="card" onclick="openTeacher('Hakeem Latheefi','Fiqh','+91 9048867713')">
+    <i class="fa-solid fa-user"></i>
+    <h3>Usthad Hakeem Latheefi</h3>
+    <p>Fiqh</p>
+  </div>
+
+  <div class="card" onclick="openTeacher('Shareef Nujoomi','Duroosul Ihsan','+91 9567116534')">
+    <i class="fa-solid fa-user"></i>
+    <h3>Usthad Shareef Nujoomi</h3>
+    <p>Duroosul Ihsan</p>
+  </div>
+
+
+
+  <div class="card" onclick="openTeacher('Sharafudheen Faizy','Lisanul Quran','+91 9846453338')">
+    <i class="fa-solid fa-user"></i>
+    <h3>Usthad Sharafudheen Faizy</h3>
+    <p>Lisanul Quran</p>
+  </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-card">
+
+    <h2>Teacher Details</h2>
+
+    <div id="details"></div>
+
+    <button onclick="closePopup()">Close</button>
+
+  </div>
+</div>
+
+<script src="teachers.js"></script>
+</body>
+</html>
+<style>
+   body{
+  margin:0;
+  font-family:"Baloo 2", cursive;
+  background: linear-gradient(135deg,#fff7ed,#e0f2fe);
+}
+
+/* HEADER */
+.hero{
+  text-align:center;
+  padding:25px;
+  background: linear-gradient(90deg,#ffb703,#fb8500);
+  color:white;
+  font-size:22px;
+  border-bottom-left-radius:40px;
+  border-bottom-right-radius:40px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  padding:20px;
+  max-width:500px;
+  margin:auto;
+}
+
+/* CARD */
+.card{
+  background: rgba(255,255,255,0.9);
+  padding:22px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+  cursor:pointer;
+  transition:0.3s ease;
+  animation: pop 0.4s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+/* POP */
+@keyframes pop{
+  from{transform:scale(0.7); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+.card i{
+  font-size:26px;
+  color:#6c63ff;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.04);
+  box-shadow:0 15px 30px rgba(0,0,0,0.18);
+}
+
+/* CARD COLORS */
+.card:nth-child(1){
+  background: linear-gradient(135deg,#ffd166,#ffe29f);
+}
+
+.card:nth-child(2){
+  background: linear-gradient(135deg,#a0c4ff,#bde0fe);
+}
+
+.card:nth-child(3){
+  background: linear-gradient(135deg,#cdb4db,#bdb2ff);
+}
+
+.card:nth-child(4){
+  background: linear-gradient(135deg,#90e0ef,#48cae4);
+}
+
+/* ICON STYLE */
+.card i{
+  font-size:28px;
+  margin-bottom:10px;
+  color:#333;
+}
+
+/* POPUP OVERLAY */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+}
+
+/* POPUP CARD */
+.popup-card{
+  background: rgba(255,255,255,0.95);
+  padding:25px;
+  border-radius:25px;
+  width:280px;
+  text-align:center;
+  animation: bounce 0.4s ease;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* BOUNCE */
+@keyframes bounce{
+  0%{transform:scale(0.6);}
+  70%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* BUTTON */
+button{
+  margin-top:10px;
+  padding:10px 15px;
+  background: linear-gradient(90deg,#ff6b6b,#feca57);
+  color:white;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  width:45px;
+  height:45px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+
+  color:#333;
+  border-radius:50%;
+  text-decoration:none;
+
+  box-shadow:0 0 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:999;
+}
+
+.back-btn:hover{
+  transform:scale(1.1);
+  background: rgba(255,255,255,0.4);
+}
+
+/* MOBILE */
+@media(max-width:500px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>

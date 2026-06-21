@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISLAHUL ULOOM MADRASA 9-B</title>
+<link rel="icon" type="image/png" href="unnamed.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  font-family:"Baloo 2", cursive;
+  background: linear-gradient(135deg,#fff1f2,#e0f7ff,#fff7ed);
+  overflow-x:hidden;
+}
+
+/* HEADER */
+.hero{
+  text-align:center;
+  padding:25px;
+  background: linear-gradient(90deg,#ffb703,#fb8500);
+  color:white;
+  font-size:22px;
+  border-bottom-left-radius:45px;
+  border-bottom-right-radius:45px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  letter-spacing:1px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  top:18px;
+  left:18px;
+  width:48px;
+  height:48px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(12px);
+  color:#333;
+  border-radius:50%;
+  text-decoration:none;
+  z-index:999;
+  transition:0.3s;
+}
+.back-btn:hover{
+  transform:scale(1.1);
+}
+
+/* TIMER */
+.timer{
+  text-align:center;
+  margin:18px;
+  font-size:18px;
+  color:#333;
+}
+
+.timer span{
+  background: linear-gradient(90deg,#ff6b6b,#ff9ff3);
+  padding:6px 14px;
+  border-radius:20px;
+  color:white;
+  font-weight:bold;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* QUIZ BOX */
+.quiz-box{
+  background: rgba(255,255,255,0.95);
+  margin:20px auto;
+  padding:25px;
+  border-radius:30px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  text-align:center;
+  max-width:500px;
+  animation: pop 0.4s ease;
+  border:3px solid rgba(255,255,255,0.6);
+}
+
+@keyframes pop{
+  from{transform:scale(0.8); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+/* QUESTION */
+#question{
+  font-size:20px;
+  color:#222;
+  margin-bottom:18px;
+  font-weight:bold;
+}
+
+/* OPTIONS */
+.option{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+
+  background: linear-gradient(135deg,#f1f5f9,#e0f2fe);
+  margin:12px 0;
+  padding:14px;
+  border-radius:18px;
+  cursor:pointer;
+  transition:0.25s ease;
+  font-size:16px;
+  border:2px solid transparent;
+}
+
+.option:hover{
+  transform:scale(1.04);
+  background: linear-gradient(135deg,#ffeaa7,#fab1a0);
+  border:2px solid #fff;
+}
+
+/* RESULT */
+.result{
+  text-align:center;
+  font-size:22px;
+  margin-top:25px;
+  color:#333;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<header class="hero">
+  <i class="fa-solid fa-gamepad"></i>
+  Madrasa  Quiz
+</header>
+
+<!-- TIMER -->
+<div class="timer">
+  <i class="fa-solid fa-clock"></i>
+  Time Left: <span id="time">60</span>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-box">
+
+  <h2 id="question">Loading...</h2>
+
+  <div id="options"></div>
+
+  
+
+</div>
+
+<!-- RESULT -->
+<div id="result" class="result"></div>
+
+<script src="quiz.js"></script>
+
+</body>
+</html>

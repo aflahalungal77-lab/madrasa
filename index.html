@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISLAHUL ULOOM MADRASA 9-B</title>
+<link rel="icon" type="image/png" href="unnamed.png">
+<!-- PREMIUM FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<header class="top-nav">
+  <div class="logo">
+    <i class="fa-solid fa-graduation-cap"></i>
+    ISLAHUL ULOOM MADRASA
+  </div>
+
+</header>
+
+<header class="hero">
+    
+  <div class="hero-content">
+    <div class="bubbles">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  
+</div>
+    <h1>
+      ISLAHUL ULOOM MADRASA<br>
+      <span> CLASS  9-B</span>
+    </h1>
+<style>
+   body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#fff7ed,#e0f2fe);
+  padding-top:70px;
+}
+.hero-content{
+  position: relative;
+  z-index: 2;
+}
+
+.bubbles{
+  position: absolute;
+  bottom: 10px;   /* 👈 more down */
+  left: 0;
+  width: 100%;
+  z-index: 1;
+}
+/* TOP NAV */
+.top-nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:60px;
+
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+
+  background: linear-gradient(90deg,#ffb703,#fb8500);
+  color:white;
+
+  font-weight:700;
+  font-size:16px;
+
+  box-shadow:0 4px 15px rgba(0,0,0,0.15);
+  z-index:1000;
+}
+
+.top-nav .logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  letter-spacing:1px;
+}
+
+.top-nav i{
+  color:white;
+  font-size:20px;
+}
+
+/* HERO */
+.hero{
+margin-top: -10px;
+  height: 55vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  background: linear-gradient(135deg,#a8edea,#fed6e3);
+  position:relative;
+  overflow:hidden;
+}
+
+/* CARTOON BUBBLES */
+.hero::before,
+.hero::after{
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.5);
+  filter:blur(40px);
+  animation: float 5s infinite alternate;
+}
+
+.hero::before{ top:10%; left:10%; background:#ffafcc; }
+.hero::after{ bottom:10%; right:10%; background:#bde0fe; }
+
+@keyframes float{
+  from{ transform:translateY(0px) scale(1);}
+  to{ transform:translateY(25px) scale(1.1);}
+}
+
+/* HERO CONTENT */
+.hero-content{
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  padding:35px;
+  border-radius:25px;
+  border:2px solid rgba(255,255,255,0.7);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.hero h1{
+  font-size:38px;
+  color:#333;
+  margin:0;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero h1 span{
+  color:#ff6b6b;
+}
+
+.hero p{
+  color:#555;
+  margin:15px 0;
+}
+
+/* BUTTON */
+.hero button{
+  margin-top:10px;
+  padding:12px 25px;
+  border:none;
+  border-radius:999px;
+
+  background: linear-gradient(90deg,#ff6b6b,#feca57);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+
+  box-shadow:0 5px 15px rgba(255,107,107,0.3);
+  transition:0.3s;
+}
+
+.hero button:hover{
+  transform:scale(1.08);
+}
+
+</style>
+    
+
+    <button>
+      <i class="fa-solid fa-star"></i>
+      Welcome to Class 9-B
+    </button>
+  </div>
+</header>
+<!-- RESULT POPUP -->
+
+<!-- DASHBOARD -->
+<div class="grid">
+
+  <div class="card" onclick="openPage('result.html')">
+    <div class="icon-box"><i class="fa-solid fa-trophy"></i></div>
+    <h3>Check Result</h3>
+  </div>
+
+  <div class="card" onclick="openPage('teachers.html')">
+    <div class="icon-box"><i class="fa-solid fa-chalkboard-user"></i></div>
+    <h3>Teachers</h3>
+  </div>
+
+  <div class="card" onclick="openPage('timetable.html')">
+    <div class="icon-box"><i class="fa-solid fa-clock"></i></div>
+    <h3>Timetable</h3>
+  </div>
+
+  <div class="card" onclick="openPage('quiz.html')">
+    <div class="icon-box"><i class="fa-solid fa-gamepad"></i></div>
+    <h3>Quiz</h3>
+  </div>
+
+</div>
+<style>
+  /* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body{
+  background: linear-gradient(135deg,#e0f7ff,#fdfbff);
+  min-height:100vh;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:22px;
+  padding:25px;
+  max-width:540px;
+  margin:auto;
+  margin-top:40px;
+}
+
+/* CARD */
+.card{
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(14px);
+  border-radius:30px;
+  padding:26px 14px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+  cursor:pointer;
+  transition:0.35s ease;
+  position:relative;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,0.6);
+}
+
+/* HOVER EFFECT */
+.card:hover{
+  transform: translateY(-10px) scale(1.06);
+  box-shadow:0 20px 45px rgba(0,0,0,0.18);
+}
+
+/* GLOW EFFECT */
+.card::before{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+  background: radial-gradient(circle, rgba(255,255,255,0.6), transparent);
+  top:-50px;
+  right:-50px;
+  border-radius:50%;
+}
+
+/* ICON BOX */
+.icon-box{
+  width:70px;
+  height:70px;
+  margin:auto;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+  transition:0.3s ease;
+}
+
+/* ICON */
+.icon-box i{
+  font-size:26px;
+  color:white;
+  text-shadow:0 3px 8px rgba(0,0,0,0.25);
+}
+
+/* TITLE */
+.card h3{
+  margin-top:16px;
+  font-size:15px;
+  color:#222;
+  font-weight:800;
+  letter-spacing:0.5px;
+}
+
+/* ICON BACKGROUND THEMES */
+.card:nth-child(1) .icon-box{
+  background: linear-gradient(135deg,#ff4d6d,#ff9ff3);
+}
+
+.card:nth-child(2) .icon-box{
+  background: linear-gradient(135deg,#4cc9f0,#4361ee);
+}
+
+.card:nth-child(3) .icon-box{
+  background: linear-gradient(135deg,#f9c74f,#f9844a);
+}
+
+.card:nth-child(4) .icon-box{
+  background: linear-gradient(135deg,#90be6d,#43aa8b);
+}
+
+/* ICON ANIMATION */
+.card:hover .icon-box{
+  transform: scale(1.2) rotate(-6deg);
+}
+
+/* CLICK EFFECT */
+.card:active{
+  transform: scale(0.97);
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:500px){
+  .grid{
+    grid-template-columns:1fr;
+    padding-bottom:120px;
+  }
+}
+</style>
+
+
+
+
+<div class="bottom-nav">
+
+  <div class="nav active" onclick="go('index.html')">
+    <i class="fa fa-home"></i>
+    <span>Home</span>
+  </div>
+
+  <div class="nav" onclick="go('result.html')">
+    <i class="fa fa-trophy"></i>
+    <span>Result</span>
+  </div>
+
+  <div class="nav" onclick="go('teachers.html')">
+    <i class="fa fa-user"></i>
+    <span>Teachers</span>
+  </div>
+
+  <div class="nav" onclick="go('timetable.html')">
+    <i class="fa fa-clock"></i>
+    <span>Time</span>
+  </div>
+
+  <div class="nav" onclick="go('quiz.html')">
+    <i class="fa fa-gamepad"></i>
+    <span>Quiz</span>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  if(window.location.pathname.includes("index.html") || window.location.pathname === "/"){
+    document.addEventListener("DOMContentLoaded", ()=>{
+      const btn = document.querySelector(".back-btn");
+      if(btn) btn.style.display = "none";
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISLAHUL ULOOM MADRASA 9-B</title>
+<link rel="icon" type="image/png" href="unnamed.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div id="passModal" class="modal">
+  <div class="box">
+    <div class="lock">
+    <i class="fa-solid fa-lock"></i>Enter Passkey
+  </div>
+
+    <form autocomplete="off">
+  <input type="password" id="passkey" placeholder="Enter passkey" autocomplete="new-password">
+</form>
+
+    <button onclick="checkKey()">Open</button>
+
+    <p id="error" style="color:red; display:none;">Wrong passkey</p>
+  </div>
+</div>
+   
+<a href="index.html" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<header class="hero">
+  <i class="fa-solid fa-graduation-cap"></i>
+
+  Madrasa Result 
+  
+</header>
+
+<!-- LOGIN BOX -->
+<div class="login-box" id="loginBox">
+
+  <div class="input-group">
+    <i class="fa-solid fa-id-card"></i>
+    <input id="roll" placeholder="Enter Roll Number">
+  </div>
+
+  <div class="input-group">
+    <i class="fa-solid fa-user"></i>
+    <input id="name" placeholder="Enter Name">
+  </div>
+
+  <div class="btn-row">
+    <button class="btn primary" onclick="checkResult()">
+      <i class="fa-solid fa-magnifying-glass"></i> View Result
+    </button>
+  </div>
+
+  <p class="error" id="error">Invalid Name or Roll Number</p>
+</div>
+
+<!-- RESULT -->
+<div id="resultBox"></div>
+ <div class="card ad-card" onclick="openStudents()">
+
+  <!-- BADGE -->
+  <div class="badge">ONLY TEACHERS</div>
+
+  <div class="icon-box">
+    <i class="fa-solid fa-user-graduate"></i>
+  </div>
+
+  <h3>Students Result Panel</h3>
+
+  <p class="subtext">Click to access secured student database</p>
+
+  <div class="lock">
+    <i class="fa-solid fa-lock"></i> Protected
+  </div>
+
+</div>
+<style>
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg,#fff1f2,#e0f7ff,#fff7ed);
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:24px;
+  font-weight:bold;
+  font-size:22px;
+  background: linear-gradient(90deg,#ffb703,#fb8500);
+  color:white;
+  border-bottom-left-radius:45px;
+  border-bottom-right-radius:45px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  letter-spacing:1px;
+}
+
+/* LOGIN BOX */
+.login-box{
+  width:90%;
+  max-width:360px;
+  margin:50px auto;
+  background: rgba(255,255,255,0.95);
+  padding:22px;
+  border-radius:28px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  text-align:center;
+  animation: pop 0.5s ease;
+  border:2px solid rgba(255,255,255,0.6);
+}
+
+@keyframes pop{
+  from{transform:scale(0.85); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+/* INPUT */
+.input-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background: linear-gradient(135deg,#f1f5f9,#e0f2fe);
+  padding:12px;
+  border-radius:14px;
+  margin-bottom:12px;
+  transition:0.3s;
+}
+
+.input-group:hover{
+  transform:scale(1.02);
+  background: linear-gradient(135deg,#ffeaa7,#fab1a0);
+}
+
+.input-group i{
+  color:#ff6b6b;
+}
+
+.input-group input{
+  border:none;
+  outline:none;
+  width:100%;
+  background:transparent;
+  font-size:14px;
+}
+
+/* BUTTON */
+.btn-row{
+  margin-top:12px;
+}
+
+.btn{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn.primary{
+  background: linear-gradient(90deg,#ffb703,#fb8500);
+  color:white;
+  box-shadow:0 8px 15px rgba(0,0,0,0.15);
+}
+
+.btn.primary:hover{
+  transform:scale(1.03);
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  top:18px;
+  left:18px;
+  width:48px;
+  height:48px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(12px);
+  color:#333;
+  border-radius:50%;
+  text-decoration:none;
+  z-index:999;
+  transition:0.3s;
+}
+.back-btn:hover{
+  transform:scale(1.1);
+}
+
+/* ERROR */
+.error{
+  color:#ff3b3b;
+  margin-top:10px;
+  display:none;
+  font-weight:bold;
+}
+
+/* RESULT CARD */
+#resultBox{
+  display:flex;
+  justify-content:center;
+}
+
+/* KIDS CARD */
+.kids-card{
+  margin-top:25px;
+  background: linear-gradient(135deg,#fff6e5,#ffd6a5,#e0f7ff);
+  padding:25px;
+  border-radius:30px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  max-width:420px;
+  width:90%;
+  text-align:center;
+  animation: pop 0.5s ease;
+  border:3px solid rgba(255,255,255,0.6);
+}
+
+/* BADGE */
+.kids-badge{
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:999px;
+  color:white;
+  font-weight:bold;
+  margin-bottom:12px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+.pass{
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+}
+
+.fail{
+  background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+
+/* GRID */
+.kids-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:15px;
+}
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100vh;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.box{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:280px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.box input{
+  width:100%;
+  padding:10px;
+  margin:15px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  outline:none;
+}
+
+.box button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(90deg,#ff6b6b,#48dbfb);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+/* BOX */
+.kids-box{
+  background:white;
+  padding:15px;
+  border-radius:18px;
+  box-shadow:0 5px 12px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.kids-box:hover{
+  transform:scale(1.05);
+  background:#f1f5f9;
+}
+/* AD CARD */
+.ad-card{
+  position:relative;
+  background: linear-gradient(135deg,#ffffff,#f1f5f9);
+  border-radius:28px;
+  padding:25px 15px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  cursor:pointer;
+  overflow:hidden;
+  transition:0.3s;
+  border:2px solid rgba(255,255,255,0.7);
+}
+
+/* hover */
+.ad-card:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 20px 45px rgba(0,0,0,0.2);
+}
+
+/* badge */
+.badge{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:linear-gradient(90deg,#ff6b6b,#feca57);
+  color:white;
+  font-size:10px;
+  padding:5px 10px;
+  border-radius:999px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+/* icon box */
+.icon-box{
+  width:65px;
+  height:65px;
+  margin:auto;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#48dbfb,#4361ee);
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.icon-box i{
+  font-size:24px;
+  color:white;
+}
+
+/* title */
+.ad-card h3{
+  margin-top:15px;
+  font-size:16px;
+  font-weight:800;
+  color:#222;
+}
+
+/* subtitle */
+.subtext{
+  font-size:12px;
+  color:#666;
+  margin-top:5px;
+}
+
+/* lock label */
+.lock{
+  margin-top:10px;
+  display:inline-block;
+  font-size:12px;
+  color:#ef4444;
+  font-weight:bold;
+  background:#fff1f2;
+  padding:5px 10px;
+  border-radius:999px;
+}
+
+/* glow effect */
+.ad-card::before{
+  content:"";
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:rgba(72,219,251,0.15);
+  top:-40px;
+  right:-40px;
+  border-radius:50%;
+  filter:blur(10px);
+}
+@media(max-width:600px){
+
+  body{
+    padding:10px;
+  }
+
+  .login-box{
+    width:92%;
+    padding:18px;
+  }
+
+  .header{
+    font-size:18px;
+    padding:18px;
+  }
+
+  .ad-card{
+    margin:15px;
+    padding:20px 12px;
+  }
+
+  .icon-box{
+    width:58px;
+    height:58px;
+  }
+
+  .kids-card{
+    width:92%;
+    padding:20px;
+  }
+
+  .kids-grid{
+    grid-template-columns:1fr;
+  }
+
+  .box{
+    width:90%;
+  }
+
+  .filter-btn{
+    padding:8px 10px;
+    font-size:12px;
+  }
+
+}
+</style>
+<script>
+
+// RESULT DATA
+const students = [
+  { roll:"01", name:"Aflah",subject:"thareekh", marks:80 },
+  { roll:"02", name:"Riya", marks:45 },
+  { roll:"03", name:"John", marks:10 },
+  { roll:"04", name:"Sara", marks:92 },
+  { roll:"05", name:"Hassan", marks:67 },
+  { roll:"06", name:"Amina", marks:74 },
+  { roll:"07", name:"Rahul", marks:38 },
+  { roll:"08", name:"Meera", marks:88 },
+  { roll:"09", name:"Fathima", marks:55 },
+  { roll:"10", name:"Vishal", marks:29 },
+
+  { roll:"11", name:"Nihal", marks:61 },
+  { roll:"12", name:"Anjali", marks:79 },
+  { roll:"13", name:"Arjun", marks:12 },
+  { roll:"14", name:"Isha", marks:95 },
+  { roll:"15", name:"Imran", marks:44 },
+  { roll:"16", name:"Zoya", marks:83 },
+  { roll:"17", name:"Kiran", marks:50 },
+  { roll:"18", name:"Neha", marks:73 },
+  { roll:"19", name:"Bilal", marks:18 },
+  { roll:"20", name:"Sneha", marks:66 },
+
+  { roll:"21", name:"Adil", marks:41 },
+  { roll:"22", name:"Maryam", marks:90 },
+  { roll:"23", name:"Siddharth", marks:27 },
+  { roll:"24", name:"Liya", marks:84 },
+  { roll:"25", name:"Rohan", marks:58 },
+  { roll:"26", name:"Nora", marks:77 },
+  { roll:"27", name:"Yusuf", marks:33 },
+  { roll:"28", name:"Diya", marks:69 },
+  { roll:"29", name:"Kabir", marks:15 },
+  { roll:"30", name:"Ayesha", marks:97 }
+];
+// RESULT CHECK
+function checkResult(){
+
+  const r = document.getElementById("roll").value.trim();
+  const n = document.getElementById("name").value.trim().toLowerCase();
+
+  const s = students.find(x =>
+    x.roll === r && x.name.toLowerCase() === n
+  );
+
+  const error = document.getElementById("error");
+  const box = document.getElementById("resultBox");
+
+  if(!s){
+    error.style.display = "block";
+    box.innerHTML = "";
+    return;
+  }
+
+  error.style.display = "none";
+
+  const percentage = s.marks;
+  const isPass = s.marks >= 40;
+
+  box.innerHTML = `
+  <div class="kids-card">
+
+    <div class="kids-badge ${isPass ? 'pass' : 'fail'}">
+      ${isPass ? " PASSED" : "FAILED"}
+    </div>
+
+    <h3>${s.name}</h3>
+
+    <div class="kids-grid">
+
+      <div class="kids-box">
+        <b>Roll</b><br>${s.roll}
+      </div>
+
+      <div class="kids-box">
+        <b>Subject</b><br>${s.subject}
+      </div>
+
+      <div class="kids-box">
+        <b>Marks</b><br>${s.marks}
+      </div>
+
+      <div class="kids-box">
+        <b>Percentage</b><br>${percentage}%
+      </div>
+
+    </div>
+
+  </div>
+  `;
+    if(s.marks >= 40 && window.confetti){
+
+    confetti({
+      particleCount: 200,
+      spread: 100,
+      origin: { y: 0.6 }
+    });
+
+    confetti({
+      particleCount: 100,
+      spread: 120,
+      origin: { x: 0.2 }
+    });
+
+    confetti({
+      particleCount: 100,
+      spread: 120,
+      origin: { x: 0.8 }
+    });
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+
+const PASSKEY = "1357"; // change your key
+
+function openStudents(){
+  document.getElementById("passModal").style.display = "flex";
+}
+
+function checkKey(){
+  const val = document.getElementById("passkey").value;
+
+  if(val === PASSKEY){
+    window.location.href = "students.html";
+  } else {
+    document.getElementById("error").style.display = "block";
+  }
+}
+
+// close on outside click
+window.onclick = function(e){
+  const modal = document.getElementById("passModal");
+  if(e.target === modal){
+    modal.style.display = "none";
+  }
+}
+
+</script>
+</body>
+</html>
